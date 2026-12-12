@@ -1,0 +1,652 @@
+{
+  "id": "map-courier",
+  "title": "지도 배달부",
+  "subtitle": "돌아간 지도를 돌려 길을 찾고, 해 지기 전에 소포를 전해요.",
+  "version": "0.2.0",
+  "tagline": "지도를 돌려야 길이 보인다.",
+  "genre": "turn-based map-reading delivery puzzle",
+  "minutes": 15,
+  "entry": "game/index.html",
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "platforms": [
+    "desktop",
+    "phone"
+  ],
+  "orientation": "any",
+  "claims": {
+    "knowledge": false,
+    "agents": true
+  },
+  "domain": "초등 사회과 지도 읽기",
+  "knowledgeGoal": "돌아간 지도에서 방위·기호·축척·지형을 읽고, 제한 시간 안에 안전한 배달 경로를 고른다.",
+  "look": {
+    "dimension": "2.5d",
+    "style": "paper-cut",
+    "stylisation": "Hand-inked lines on fibrous cream paper, flat watercolour washes, cut-paper buildings with soft drop shadows, brass compass and red seal stamps.",
+    "palette": [
+      "#f4e7c8",
+      "#2f3a33",
+      "#9e3b2b",
+      "#3f7d86",
+      "#6c8352",
+      "#c98b3e",
+      "#e6d2a6",
+      "#4a3427"
+    ],
+    "camera": "Top-down illustrated paper map on a dark wooden desk, with the map sheet filling the play area and a clipboard at the side.",
+    "conceit": "The village is a paper diorama that the young courier turns, reads and stamps while delivering."
+  },
+  "style": {
+    "source": "project",
+    "artBible": "design/art-bible.md",
+    "palette": "design/palette.json",
+    "fonts": [
+      "game/assets/fonts/cormorant-garamond-600.woff2",
+      "game/assets/fonts/cormorant-garamond-700.woff2"
+    ]
+  },
+  "art": {
+    "line": "open",
+    "staging": {
+      "cases": [
+        {
+          "id": "courier-walk",
+          "actor": "narae",
+          "action": "move:e-depot-bridge",
+          "seed": 101,
+          "prefix": []
+        },
+        {
+          "id": "courier-deliver",
+          "actor": "narae",
+          "action": "deliver:o1",
+          "seed": 101,
+          "prefix": [
+            "move:e-depot-bridge",
+            "move:e-bridge-bakery"
+          ]
+        }
+      ]
+    }
+  },
+  "world": {
+    "layout": "spatial"
+  },
+  "life": {
+    "cast": "solo",
+    "dialogue": "none",
+    "depth": "flat"
+  },
+  "ux": {
+    "consequences": "preview",
+    "numericMeters": true,
+    "turnLimits": false,
+    "loss": "meter"
+  },
+  "notext": {
+    "textDriven": false,
+    "endings": "win-loss"
+  },
+  "anim": {
+    "cases": [
+      {
+        "id": "walk-library",
+        "seed": 101,
+        "prefix": [],
+        "action": "move:e-depot-library"
+      },
+      {
+        "id": "deliver-library",
+        "seed": 101,
+        "prefix": [
+          "move:e-depot-library"
+        ],
+        "action": "deliver:o2"
+      },
+      {
+        "id": "walk-bridge",
+        "seed": 101,
+        "prefix": [
+          "move:e-depot-library"
+        ],
+        "action": "move:e-library-bridge"
+      },
+      {
+        "id": "walk-bakery",
+        "seed": 101,
+        "prefix": [
+          "move:e-depot-library",
+          "move:e-library-bridge"
+        ],
+        "action": "move:e-bridge-bakery"
+      },
+      {
+        "id": "deliver-bakery",
+        "seed": 101,
+        "prefix": [
+          "move:e-depot-bridge",
+          "move:e-bridge-bakery"
+        ],
+        "action": "deliver:o1"
+      },
+      {
+        "id": "walk-hill",
+        "seed": 101,
+        "prefix": [
+          "move:e-depot-library",
+          "move:e-library-bridge"
+        ],
+        "action": "move:e-bridge-hill"
+      },
+      {
+        "id": "deliver-hill",
+        "seed": 101,
+        "prefix": [
+          "move:e-depot-library",
+          "move:e-library-bridge",
+          "move:e-bridge-hill"
+        ],
+        "action": "deliver:o3"
+      },
+      {
+        "id": "walk-depot-bridge",
+        "seed": 101,
+        "prefix": [],
+        "action": "move:e-depot-bridge"
+      },
+      {
+        "id": "walk-bank",
+        "seed": 101,
+        "prefix": [],
+        "action": "move:e-depot-bank"
+      },
+      {
+        "id": "walk-library-hill",
+        "seed": 101,
+        "prefix": [
+          "move:e-depot-library",
+          "deliver:o2"
+        ],
+        "action": "move:e-library-hill"
+      },
+      {
+        "id": "walk-stairs",
+        "seed": 101,
+        "prefix": [
+          "move:e-depot-library",
+          "move:e-library-bridge"
+        ],
+        "action": "move:e-bridge-stairs"
+      },
+      {
+        "id": "walk-school",
+        "seed": 101,
+        "prefix": [
+          "move:e-depot-library",
+          "move:e-library-bridge"
+        ],
+        "action": "move:e-bridge-school"
+      },
+      {
+        "id": "walk-market",
+        "seed": 101,
+        "prefix": [
+          "move:e-depot-bridge",
+          "move:e-bridge-bakery"
+        ],
+        "action": "move:e-bakery-market"
+      },
+      {
+        "id": "walk-park",
+        "seed": 101,
+        "prefix": [
+          "move:e-depot-bridge",
+          "move:e-bridge-bakery"
+        ],
+        "action": "move:e-bakery-park"
+      },
+      {
+        "id": "walk-ferry",
+        "seed": 101,
+        "prefix": [
+          "move:e-depot-library",
+          "move:e-library-bridge",
+          "move:e-bridge-hill"
+        ],
+        "action": "move:e-hill-ferry"
+      },
+      {
+        "id": "walk-school-market",
+        "seed": 101,
+        "prefix": [
+          "move:e-depot-library",
+          "move:e-library-bridge",
+          "move:e-bridge-school"
+        ],
+        "action": "move:e-school-market"
+      },
+      {
+        "id": "walk-school-ferry",
+        "seed": 101,
+        "prefix": [
+          "move:e-depot-library",
+          "move:e-library-bridge",
+          "move:e-bridge-school"
+        ],
+        "action": "move:e-school-ferry"
+      },
+      {
+        "id": "walk-school-festival",
+        "seed": 101,
+        "prefix": [
+          "move:e-depot-library",
+          "move:e-library-bridge",
+          "move:e-bridge-school"
+        ],
+        "action": "move:e-school-festival"
+      },
+      {
+        "id": "walk-market-festival",
+        "seed": 101,
+        "prefix": [
+          "move:e-depot-bridge",
+          "move:e-bridge-bakery",
+          "move:e-bakery-market"
+        ],
+        "action": "move:e-market-festival"
+      },
+      {
+        "id": "walk-park-market",
+        "seed": 101,
+        "prefix": [
+          "move:e-depot-bridge",
+          "move:e-bridge-bakery",
+          "move:e-bakery-park"
+        ],
+        "action": "move:e-park-market"
+      },
+      {
+        "id": "walk-ferry-market",
+        "seed": 101,
+        "prefix": [
+          "move:e-depot-library",
+          "move:e-library-bridge",
+          "move:e-bridge-school",
+          "move:e-school-ferry"
+        ],
+        "action": "move:e-ferry-market"
+      }
+    ]
+  },
+  "i18n": {
+    "locales": [
+      "ko-KR",
+      "en"
+    ],
+    "default": "ko-KR",
+    "dir": "game/i18n",
+    "viewports": {
+      "phone": {
+        "width": 390,
+        "height": 844,
+        "dpr": 3
+      }
+    },
+    "seeds": [
+      101,
+      102,
+      103
+    ]
+  },
+  "playtest": {
+    "episodes": 12,
+    "randomEpisodes": 40,
+    "idleEpisodes": 6,
+    "maxSteps": 240,
+    "minWinSteps": 12,
+    "rollouts": 4,
+    "rolloutDepth": 24
+  },
+  "baselines": {
+    "informed": "agents/informed.mjs"
+  },
+  "perf": {
+    "seed": 101,
+    "actions": [
+      "move:e-depot-bridge",
+      "move:e-bridge-bakery"
+    ]
+  },
+  "shots": {
+    "seeds": [
+      101,
+      102,
+      103
+    ],
+    "visits": [
+      {
+        "kind": "phase",
+        "id": "result",
+        "seed": 101
+      }
+    ]
+  },
+  "firstlook": {
+    "ko-KR": {
+      "about": "돌아간 종이 지도를 돌려 길을 찾고 소포를 배달하는 게임.",
+      "goal": "해 지기 전에 모든 소포를 배달한다.",
+      "firstAction": "지도 아래의 길 카드를 누른다.",
+      "confirmed": "배달부가 길을 따라 움직이고 시계가 흐른다.",
+      "nextAction": "손님 집에서 배달 버튼을 누른다."
+    },
+    "en": {
+      "about": "A paper-map delivery game about turning the map to find the road.",
+      "goal": "Deliver every parcel before sunset.",
+      "firstAction": "Tap a road card below the map.",
+      "confirmed": "The courier moves along the road and the clock advances.",
+      "nextAction": "Press the deliver button at the customer's door."
+    }
+  },
+  "env": {
+    "version": 1,
+    "observationSpace": {
+      "type": "object",
+      "required": [
+        "day",
+        "dayId",
+        "weather",
+        "rotation",
+        "aligned",
+        "clock",
+        "sunset",
+        "current",
+        "deliveredCount",
+        "orderCount",
+        "minSafety",
+        "stars",
+        "orders",
+        "nodes",
+        "edges",
+        "adjacent",
+        "distanceToOrders"
+      ],
+      "properties": {
+        "day": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 6
+        },
+        "dayId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "weather": {
+          "enum": [
+            "clear",
+            "rain"
+          ]
+        },
+        "rotation": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 270
+        },
+        "aligned": {
+          "type": "boolean"
+        },
+        "clock": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sunset": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "current": {
+          "type": "string",
+          "minLength": 1
+        },
+        "deliveredCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "orderCount": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3
+        },
+        "minSafety": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "stars": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "orders": {
+          "type": "array",
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "customer": {
+                "type": "string",
+                "minLength": 1
+              },
+              "package": {
+                "type": "string",
+                "minLength": 1
+              },
+              "fragile": {
+                "type": "boolean"
+              },
+              "hintKey": {
+                "type": "string",
+                "minLength": 1
+              },
+              "delivered": {
+                "type": "boolean"
+              },
+              "safety": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            }
+          }
+        },
+        "nodes": {
+          "type": "array",
+          "maxItems": 12,
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              },
+              "customer": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        "edges": {
+          "type": "array",
+          "maxItems": 20,
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "from": {
+                "type": "string",
+                "minLength": 1
+              },
+              "to": {
+                "type": "string",
+                "minLength": 1
+              },
+              "length": {
+                "type": "number",
+                "minimum": 0
+              },
+              "terrain": {
+                "enum": [
+                  "flat",
+                  "hill",
+                  "cobble",
+                  "stairs",
+                  "bridge",
+                  "ferry"
+                ]
+              },
+              "symbol": {
+                "type": "string",
+                "minLength": 1
+              },
+              "deadEnd": {
+                "type": "boolean"
+              },
+              "oneWay": {
+                "enum": [
+                  "both",
+                  "forward",
+                  "backward"
+                ]
+              },
+              "canForward": {
+                "type": "boolean"
+              },
+              "canBackward": {
+                "type": "boolean"
+              },
+              "closed": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        "adjacent": {
+          "type": "array",
+          "maxItems": 6,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "distanceToOrders": {
+          "type": "array",
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minutes": {
+                "type": "number",
+                "minimum": -1
+              }
+            }
+          }
+        }
+      }
+    },
+    "actionSpace": {
+      "rotate-cw": {},
+      "rotate-ccw": {},
+      "wait": {},
+      "move:e-depot-bridge": {},
+      "move:e-depot-library": {},
+      "move:e-depot-bank": {},
+      "move:e-library-bridge": {},
+      "move:e-library-hill": {},
+      "move:e-bridge-hill": {},
+      "move:e-bridge-stairs": {},
+      "move:e-bridge-school": {},
+      "move:e-bridge-bakery": {},
+      "move:e-bakery-market": {},
+      "move:e-bakery-park": {},
+      "move:e-park-market": {},
+      "move:e-market-festival": {},
+      "move:e-school-ferry": {},
+      "move:e-hill-ferry": {},
+      "move:e-ferry-market": {},
+      "move:e-school-market": {},
+      "deliver:o1": {},
+      "deliver:o2": {},
+      "deliver:o3": {},
+      "move:e-school-festival": {}
+    },
+    "tasks": {
+      "splits": {
+        "train": {
+          "from": 100000,
+          "to": 199999
+        },
+        "heldout": {
+          "from": 400000,
+          "to": 499999
+        },
+        "showcase": {
+          "from": 600000,
+          "to": 699999
+        }
+      },
+      "difficulties": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "defaultDifficulty": 1
+    },
+    "capabilities": [
+      {
+        "id": "map-reading-route-planning",
+        "description": "Read a turned map's direction, symbols, scale and terrain, then deliver every parcel before sunset while keeping fragile parcels safe.",
+        "eval": {
+          "split": "heldout",
+          "difficulties": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "metrics": [
+            "success",
+            "score"
+          ]
+        },
+        "leakCheck": "Vary the hidden seed and RNG while keeping the public map, orders and clock fixed."
+      }
+    ]
+  },
+  "onboarding": {
+    "firstAction": "move:e-depot-bridge"
+  }
+}

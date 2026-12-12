@@ -1,0 +1,110 @@
+{
+  "version": 1,
+  "goal": "Read a rotated village map's direction, symbols, scale and terrain, then choose a route that delivers every parcel before sunset without damaging it.",
+  "player": "A grade 3-4 student who has met direction, map symbols and scale in social studies but has not used them to plan a route under time pressure.",
+  "rules": [
+    {
+      "id": "K1",
+      "statement": "A map's north is not always the top of the screen; the compass rose and a landmark such as the sunrise side tell which way north is.",
+      "kind": "skill",
+      "boundary": "simplified",
+      "boundaryNote": "The village map uses four cardinal directions and a fixed sunrise-east cue. It omits magnetic declination, latitude and map projection.",
+      "misconception": "Treating the top of the screen as north even when the paper map is turned.",
+      "sourceId": "social-curriculum-2022",
+      "section": "[별책 7] 사회과 교육과정, (5) 지도로 만나는 우리 지역, [4사05-01] 방위",
+      "dependsOn": [],
+      "mechanic": "Tapping a turn button rotates the whole map sheet. While the compass north is not up, each road move costs extra search time and the aunt hints at the sunrise window.",
+      "verification": "state seed 102; rotate to 0 then move to market; compare clock against the same route left misaligned.",
+      "objective": "Align the map with the sunrise window before planning the day-two route.",
+      "misconceptionSource": "hypothesised",
+      "asOf": "2026-12-12"
+    },
+    {
+      "id": "K2",
+      "statement": "A map legend gives the meaning of symbols; a bridge, a closed road, a one-way street and a ferry change whether a road can be used.",
+      "kind": "skill",
+      "boundary": "simplified",
+      "boundaryNote": "Symbols are an original village-map set: bridge, river, hill, cobblestone, one-way, works and ferry. They are not official topographic map symbols.",
+      "misconception": "Ignoring a symbol and treating every drawn line as an open road.",
+      "sourceId": "social-curriculum-2022",
+      "section": "[별책 7] 사회과 교육과정, (5) 지도로 만나는 우리 지역, [4사05-01] 기호와 범례",
+      "dependsOn": [],
+      "mechanic": "Some edges carry a works or one-way symbol. Attempting a blocked edge costs ten minutes and shows the block; the legend card explains the symbol without naming the answer route.",
+      "verification": "state seed 101; attempt the closed park path, then read the legend and choose the bridge.",
+      "objective": "Read the legend before choosing a road that carries a symbol.",
+      "misconceptionSource": "hypothesised",
+      "asOf": "2026-12-12"
+    },
+    {
+      "id": "K3",
+      "statement": "Map distance is a scale, and travel time depends on both distance and terrain; a short steep path can take longer than a longer flat road.",
+      "kind": "skill",
+      "boundary": "simplified",
+      "boundaryNote": "Travel time is a relative game unit (length x terrain x weather), not a real-world distance calculation. The scale bar shows relative length only.",
+      "misconception": "Choosing the road that looks shortest on screen without comparing terrain or the remaining daylight.",
+      "sourceId": "social-curriculum-2022",
+      "section": "[별책 7] 사회과 교육과정, (5) 지도로 만나는 우리 지역, [4사05-01] 축척과 높낮이 표현",
+      "dependsOn": [],
+      "mechanic": "Each road shows a length band and terrain icon. Hill and cobblestone multiply the clock cost; rain multiplies the hill and cobble cost again.",
+      "verification": "state seed 103; compare the short hill path with the long flat road to the hill house in rain.",
+      "objective": "Compare length and terrain before committing to the short hill road with a fragile parcel.",
+      "misconceptionSource": "hypothesised",
+      "asOf": "2026-12-12"
+    },
+    {
+      "id": "K4",
+      "statement": "A delivery round is a route and an order: the best next stop depends on deadlines, parcel safety and the roads already travelled.",
+      "kind": "skill",
+      "boundary": "simplified",
+      "boundaryNote": "The game uses three orders and a small graph so a player can compare a few orders by eye. It does not ask for an optimal tour proof or exact arithmetic.",
+      "misconception": "Delivering in the order the cards were received, or always heading to the nearest stop first.",
+      "sourceId": "social-curriculum-2022",
+      "section": "[별책 7] 사회과 교육과정, (5) 지도로 만나는 우리 지역, [4사05-02] 지리 정보를 활용한 위치 파악",
+      "dependsOn": [
+        "K2",
+        "K3"
+      ],
+      "mechanic": "Three order cards stay in the clipboard. The clock advances only on movement, and the fragile parcel loses safety on cobblestone, so the delivery order changes the stars.",
+      "verification": "state seed 101; deliver the hill flowers before the library book and compare the remaining clock and safety.",
+      "objective": "Choose a delivery order that protects the fragile parcel and still beats sunset.",
+      "misconceptionSource": "hypothesised",
+      "asOf": "2026-12-12"
+    },
+    {
+      "id": "K5",
+      "statement": "Terrain changes travel speed and parcel safety: hills are slow, cobblestones shake, and rain makes both worse.",
+      "kind": "skill",
+      "boundary": "simplified",
+      "boundaryNote": "The factors are a game abstraction for grade 3-4 relative comparison, not physical cycling speeds.",
+      "misconception": "Assuming every road has the same speed.",
+      "sourceId": "social-curriculum-2022",
+      "section": "[별책 7] 사회과 교육과정, (5) 지도로 만나는 우리 지역, [4사05-01] 높낮이 표현",
+      "dependsOn": [
+        "K3"
+      ],
+      "mechanic": "Hill edges are slow; cobblestone and steps shake a fragile parcel. The safety meter drops, and a poor route can still end with a damaged parcel and one star.",
+      "verification": "state seed 103; ride the cobblestone with the cake and read the safety meter, then take the flat road.",
+      "objective": "Use the terrain symbols to keep a fragile parcel safe.",
+      "misconceptionSource": "hypothesised",
+      "asOf": "2026-12-12"
+    },
+    {
+      "id": "K6",
+      "statement": "Relative location against landmarks (the river, the hill, the school on the sunrise side) confirms an address before delivering.",
+      "kind": "skill",
+      "boundary": "simplified",
+      "boundaryNote": "The village is fictional and its landmarks are invented for the game; the skill of checking a landmark before an address is the transferable part.",
+      "misconception": "Trusting only the first house that looks close and delivering to the wrong door.",
+      "sourceId": "social-curriculum-2022",
+      "section": "[별책 7] 사회과 교육과정, (5) 지도로 만나는 우리 지역, [4사05-02] 위치 파악",
+      "dependsOn": [
+        "K2"
+      ],
+      "mechanic": "Every customer door can be tried. A wrong door returns the parcel with a landmark hint and costs time; a correct door opens the delivery action.",
+      "verification": "state seed 101; try the library door with the bakery parcel, then read the hint and reach the bakery.",
+      "objective": "Check the landmark beside the destination before delivering.",
+      "misconceptionSource": "hypothesised",
+      "asOf": "2026-12-12"
+    }
+  ]
+}

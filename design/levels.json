@@ -1,0 +1,103 @@
+{
+  "version": 2,
+  "sessionMinutes": 15,
+  "beats": [
+    {
+      "id": "day-01",
+      "kind": "teach",
+      "intendedDifficulty": 1,
+      "rules": [
+        "K2",
+        "K3",
+        "K4",
+        "K5",
+        "K6"
+      ],
+      "newConcepts": [
+        "choose a road",
+        "deliver at the door"
+      ],
+      "goal": "Deliver bread, a book and flowers before sunset using the bridge and the road symbols.",
+      "minutes": 3
+    },
+    {
+      "id": "day-02",
+      "kind": "practise",
+      "intendedDifficulty": 2,
+      "rules": [
+        "K1",
+        "K3",
+        "K4"
+      ],
+      "newConcepts": [
+        "turn the paper map"
+      ],
+      "goal": "Turn the map so north is up, then deliver fruit, a poster and a book.",
+      "minutes": 3
+    },
+    {
+      "id": "day-03",
+      "kind": "test",
+      "intendedDifficulty": 3,
+      "rules": [
+        "K3",
+        "K4",
+        "K5"
+      ],
+      "newConcepts": [
+        "rain slows the hill",
+        "keep the cake steady"
+      ],
+      "goal": "In the rain, choose between the short hill road and the longer flat road to keep the cake safe.",
+      "minutes": 3
+    },
+    {
+      "id": "day-04",
+      "kind": "practise",
+      "intendedDifficulty": 4,
+      "rules": [
+        "K1",
+        "K2",
+        "K4"
+      ],
+      "newConcepts": [
+        "one-way alley",
+        "works barrier"
+      ],
+      "goal": "With the school road under works, read the one-way market alley and reach the festival and school before sunset.",
+      "minutes": 3
+    },
+    {
+      "id": "day-05",
+      "kind": "test",
+      "intendedDifficulty": 5,
+      "rules": [
+        "K3",
+        "K5"
+      ],
+      "newConcepts": [
+        "brittle cake",
+        "short hill versus long flat"
+      ],
+      "goal": "Carry one brittle cake from the bridge to the hill. The short hill is fast but shakes it; the long flat road keeps it safe.",
+      "minutes": 3
+    },
+    {
+      "id": "day-06",
+      "kind": "finale",
+      "intendedDifficulty": 6,
+      "rules": [
+        "K1",
+        "K2",
+        "K3",
+        "K4"
+      ],
+      "newConcepts": [
+        "closed bridge and ferry",
+        "festival ending"
+      ],
+      "goal": "With the south bridge roads closed, take the ferry and deliver the cake, flag and lantern to finish the festival.",
+      "minutes": 4
+    }
+  ]
+}

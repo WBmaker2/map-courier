@@ -1,0 +1,63 @@
+{
+  "assets": [
+    {
+      "path": "fonts/cormorant-garamond-600.woff2",
+      "kind": "font",
+      "source": {
+        "kind": "reuse",
+        "version": "5.3.0",
+        "author": "Cormorant Garamond Project Authors",
+        "url": "https://fontsource.org/fonts/cormorant-garamond/about",
+        "license": "OFL-1.1"
+      },
+      "licenseFile": "assets/fonts/OFL.txt"
+    },
+    {
+      "path": "fonts/cormorant-garamond-700.woff2",
+      "kind": "font",
+      "source": {
+        "kind": "reuse",
+        "version": "5.3.0",
+        "author": "Cormorant Garamond Project Authors",
+        "url": "https://fontsource.org/fonts/cormorant-garamond/about",
+        "license": "OFL-1.1"
+      },
+      "licenseFile": "assets/fonts/OFL.txt"
+    },
+    {
+      "path": "fonts/OFL.txt",
+      "kind": "reference",
+      "source": {
+        "kind": "reuse",
+        "version": "5.3.0",
+        "author": "Cormorant Garamond Project Authors",
+        "url": "https://fontsource.org/fonts/cormorant-garamond/about",
+        "license": "OFL-1.1"
+      }
+    }
+  ],
+  "reuse": [
+    {
+      "path": "assets/fonts/cormorant-garamond-600.woff2",
+      "licenseFile": "assets/fonts/OFL.txt",
+      "version": "5.3.0",
+      "source": {
+        "kind": "reuse",
+        "author": "Cormorant Garamond Project Authors",
+        "url": "https://fontsource.org/fonts/cormorant-garamond/about",
+        "license": "OFL-1.1"
+      }
+    },
+    {
+      "path": "assets/fonts/cormorant-garamond-700.woff2",
+      "licenseFile": "assets/fonts/OFL.txt",
+      "version": "5.3.0",
+      "source": {
+        "kind": "reuse",
+        "author": "Cormorant Garamond Project Authors",
+        "url": "https://fontsource.org/fonts/cormorant-garamond/about",
+        "license": "OFL-1.1"
+      }
+    }
+  ]
+}

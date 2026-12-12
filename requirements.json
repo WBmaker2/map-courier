@@ -1,0 +1,161 @@
+{
+  "version": 1,
+  "frozen": true,
+  "userWords": "@game-anything @docs/DESIGN.md 구현해줘.\n\n[설계 문서의 승인된 기본값]\n- 대상: 초등 3~4학년\n- 기기: 태블릿(가로·세로) + 데스크톱 브라우저\n- 언어: ko-KR 우선, en UI 전환\n- 지도 회전 90° 스냅, 턴제 이동, 손그림 종이 지도\n- 다음 단계: 2분 플레이 슬라이스\n- 게임 코드는 이번에 구현한다.\n",
+  "requirements": [
+    {
+      "id": "R1",
+      "text": "The design document is implemented as a playable browser game, not a static mock-up.",
+      "source": "user",
+      "quote": "@game-anything @docs/DESIGN.md 구현해줘.",
+      "check": {
+        "kind": "play"
+      }
+    },
+    {
+      "id": "R2",
+      "text": "The player delivers parcels by turning the paper map, reading its symbols, choosing roads and pressing deliver at the customer's door.",
+      "source": "domain",
+      "quote": "지도를 돌리고, 기호를 읽고, 길을 골라 실제로 배달한다.",
+      "check": {
+        "kind": "state",
+        "seed": 101,
+        "script": [
+          "move:e-depot-library",
+          "move:e-depot-library",
+          "move:e-depot-bridge",
+          "move:e-bridge-bakery",
+          "deliver:o1"
+        ],
+        "expect": "s.orders.filter((o) => o.delivered).length >= 1"
+      }
+    },
+    {
+      "id": "R3",
+      "text": "Day one is a short first delivery that shows the board, map, stamp, coins and stars within the first two minutes.",
+      "source": "domain",
+      "quote": "지도 위의 길을 누르면 배달부가 움직이고, 배달하면 도장·코인·별이 터지고, 배달 신문이 나온다",
+      "check": {
+        "kind": "play"
+      }
+    },
+    {
+      "id": "R4",
+      "text": "A later day starts with the paper map rotated in 90-degree steps; the sun window and the north hill let the player align it.",
+      "source": "domain",
+      "quote": "지도를 돌려야 길이 보인다.",
+      "check": {
+        "kind": "play"
+      }
+    },
+    {
+      "id": "R5",
+      "text": "Routes differ by length, terrain, weather and blocked roads, so the shortest-looking road is not always the fastest.",
+      "source": "domain",
+      "quote": "가장 짧은 선이 가장 빠른 길도 아니다.",
+      "check": {
+        "kind": "play"
+      }
+    },
+    {
+      "id": "R6",
+      "text": "Korean is the default locale and English can be selected with ?lang=en without losing the current episode.",
+      "source": "user",
+      "quote": "ko-KR 우선, en UI 전환",
+      "check": {
+        "kind": "visual"
+      }
+    },
+    {
+      "id": "R7",
+      "text": "The game runs in a desktop browser at 1280x800 and a tablet-portrait-sized browser at 390x844 with touch and keyboard input.",
+      "source": "user",
+      "quote": "태블릿(가로·세로) + 데스크톱 브라우저",
+      "check": {
+        "kind": "visual"
+      }
+    },
+    {
+      "id": "R8",
+      "text": "There are no quiz screens, worksheet questions or lesson paragraphs; map reading decides the delivery outcome in play.",
+      "source": "domain",
+      "quote": "게임 안에 설명 문단, 용어 팝업, 문제 풀이 화면을 넣지 않는다.",
+      "check": {
+        "kind": "visual"
+      }
+    },
+    {
+      "id": "R9",
+      "text": "North, symbols and the map's scale are implemented as deciding rules: misaligned north costs search time, blocked symbols stop a road, terrain changes travel time.",
+      "source": "domain",
+      "quote": "방위, 기호와 범례, 축척, 높낮이 표현 방식 등 지도 제작에 필요한 요소를 파악",
+      "check": {
+        "kind": "state",
+        "seed": 103,
+        "script": [
+          "move:e-depot-bridge",
+          "move:e-bridge-bakery",
+          "move:e-bridge-bakery",
+          "move:e-bridge-stairs"
+        ],
+        "expect": "s.clock > 800"
+      }
+    },
+    {
+      "id": "R10",
+      "text": "Coins, stamps, customer cards, a star result and a delivery newspaper make the first delivery feel like a game.",
+      "source": "domain",
+      "quote": "별·코인·도장·컷신·주스",
+      "check": {
+        "kind": "play"
+      }
+    },
+    {
+      "id": "R11",
+      "text": "Progress, coins, stamps and settings are kept on the device only, with a reset control.",
+      "source": "domain",
+      "quote": "localStorage에 진행도, 지도 조각, 설정을 저장한다.",
+      "check": {
+        "kind": "visual"
+      }
+    },
+    {
+      "id": "R12",
+      "text": "The game exposes window.__GA__ with reset, state, status, legalActions, step, progress, snapshot, restore, actionTags and phase, plus a seeded headless environment.",
+      "source": "harness",
+      "check": {
+        "kind": "state",
+        "seed": 100,
+        "expect": "s.day >= 1"
+      }
+    },
+    {
+      "id": "R13",
+      "text": "Keyboard, screen-reader route list, reduced motion, sound off and 44px touch targets are supported.",
+      "source": "domain",
+      "quote": "색만으로 정보를 전달하지 않는다. ... prefers-reduced-motion ... 스크린리더: 지도를 텍스트 경로 목록으로도 제공한다.",
+      "check": {
+        "kind": "visual"
+      }
+    },
+    {
+      "id": "R14",
+      "text": "The update history button on the title screen opens a dated modal built from docs/UPDATELOG.md.",
+      "source": "harness",
+      "quote": "웹앱을 제작할 때는 이 업데이트 내역을 랜딩페이지의 적절한 구역에 '업데이트 내역' 버튼으로 노출한다.",
+      "check": {
+        "kind": "visual"
+      }
+    }
+  ],
+  "ruleSources": [
+    {
+      "id": "social-curriculum-2022",
+      "publisher": "교육부 (Ministry of Education, Republic of Korea)",
+      "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=141&boardSeq=93458&lev=0&searchType=null&status",
+      "version": "교육부 고시 제2022-33호 [별책 7] 사회과 교육과정",
+      "summary": "Elementary social studies 3-4 achievement standards [4사05-01] and [4사05-02] name map reading elements: direction, symbols and legend, scale, and elevation, used to find and describe places.",
+      "scope": "public"
+    }
+  ]
+}
