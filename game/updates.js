@@ -21,7 +21,8 @@ window.GA_UPDATES = {
         '지도에 한쪽 길 화살표와 공사 표지를 넣고, 돌아간 지도가 잘리던 문제를 고쳤습니다.',
         '자전거 꾸미기 상점, 내 최고 경로 고스트, 지난 배달 신문 다시 보기, 날짜 고르기를 넣었습니다.',
         '저장 형식을 v2로 올리고, 6일차 축제 결과 화면과 새 한국어·영어 문구를 채웠습니다.',
-        '플레이어 대상 검증을 통과했습니다. 릴리스용 아트·애니메이션·난이도 증거는 별도 검토가 남아 있습니다.'
+        '플레이어 대상 검증을 통과했습니다. 릴리스용 아트·애니메이션·난이도 증거는 별도 검토가 남아 있습니다.',
+        'GitHub Pages에 배포했습니다. 주소는 wbmaker2.github.io/map-courier 입니다.'
       ]
     }
   ],
@@ -46,7 +47,8 @@ window.GA_UPDATES = {
         'Added one-way arrows and works barriers, and fixed the turned map being clipped.',
         'Added the bike decoration shop, a best-route ghost, the newspaper archive and a day picker.',
         'Moved the save to v2 and filled in the festival result screen plus new Korean and English copy.',
-        'Passed the player-facing checks. Release art, animation and difficulty evidence still needs review.'
+        'Passed the player-facing checks. Release art, animation and difficulty evidence still needs review.',
+        'Published on GitHub Pages at wbmaker2.github.io/map-courier.'
       ]
     }
   ]
